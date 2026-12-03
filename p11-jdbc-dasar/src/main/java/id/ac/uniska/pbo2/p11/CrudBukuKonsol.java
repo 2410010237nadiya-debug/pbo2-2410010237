@@ -57,7 +57,7 @@ public class CrudBukuKonsol {
         }
     }
 
-    /** READ dengan parameter: mencari judul yang mengandung kata tertentu. */
+  /** READ dengan parameter: mencari judul yang mengandung kata tertentu. */
     static void cariJudul(String kata) throws SQLException {
         String sql = "SELECT kode, judul FROM buku WHERE judul LIKE ? ORDER BY judul";
         try (Connection conn = KoneksiDatabase.buka();
