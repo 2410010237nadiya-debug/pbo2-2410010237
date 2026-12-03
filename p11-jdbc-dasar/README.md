@@ -22,8 +22,7 @@ Program berjalan sampai "Stok diubah", lalu berhenti dengan `SQLException` berpe
 - Keperluan:
   - Membantu memahami instruksi latihan mandiri (CRUD Anggota) dan struktur method pada modul P11.
   - Membantu membuat kode `CrudAnggotaKonsol.java` (method `tambah`, `tampilkanSemua`, `cariNama`, `ubahEmail`, `hapusNpm`, dan `main`) dengan pola yang sama seperti `CrudBukuKonsol`. 
-  - Membantu menjelaskan penyebab penolakan penghapusan anggota 2410010001 (foreign key `fk_peminjaman_anggota`).
-  - Membantu menyusun kalimat jawaban eksperimen Praktikum 6.
+  - Membantu menyusun kalimat jawaban eksperimen Praktikum 6 tapi saya eksperimenya menjalansak sendiri ai cuman membatu kalimatny saja.
   
 - Dikerjakan sendiri: menjalankan program dan keempat eksperimen Praktikum 6, mengamati hasilnya, mengambil screenshot, serta mengatur proyek, database, dan push ke GitHub.
   
