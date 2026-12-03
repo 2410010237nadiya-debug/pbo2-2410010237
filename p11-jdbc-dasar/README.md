@@ -1,7 +1,7 @@
 # P11 - Akses Database dengan JDBC
 
 ## Keluaran CrudAnggotaKonsol
-<img width="959" height="538" alt="crud-anggota" src="https://github.com/user-attachments/assets/75ce18d4-ef4c-4b95-8494-8f704150c212" />
+![Keluaran CrudAnggotaKonsol](crud-anggota.png)
 
 ## Jawaban Eksperimen Praktikum 6
 **1.**1. Laragon di-Stop lalu menjalankan `UjiKoneksi`**
