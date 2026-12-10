@@ -18,11 +18,11 @@ Kelas yang langsung gagal dikompilasi adalah `BukuDaoMemori`. Alasannya, `BukuDa
 **5. Menambahkan tombol Cetak di `tombolPanel` tanpa event**
 Kelas yang perlu diubah adalah `BukuController`, yaitu untuk memasang listener ke tombol Cetak. `PanelBuku` hanya perlu ditambah getter `getCetakButton()` seperti tombol lainnya. Bukan `PanelBuku` yang menangani aksinya karena panel hanya bertugas menyusun tampilan. Aksi yang memakai data adalah tugas controller, sama seperti tombol Tambah, Ubah, dan Hapus.
 
-**Keperluan penggunaan:**
+**Keperluan penggunaan: Claude Ai**
 - Membantu membaca dan memahami langkah-langkah di Modul P10, terutama Praktikum (membuat JendelaBuku dan AplikasiBuku).
 - Membantu menemukan penyebab error kompilasi pada DialogBuku dan JendelaBuku, seperti method `main` bawaan NetBeans yang bersarang dan komentar yang tidak tertutup.
 - Memandu penggunaan fitur NetBeans, seperti memindahkan BukuDaoMemori ke paket `dao.memori`, mengganti nama variabel dan kelas.
 
-**Yang dikerjakan sendiri sedikit bantuan ai:** kode program mengikuti modul praktikum, penyusunan tampilan di GUI Builder, menjalankan aplikasi, serta pengamatan dan jawaban kelima eksperimen Praktikum 6 tapi di bantu ai untuk membuat kalimatnya
+**Yang dikerjakan sendiri sedikit bantuan ai:** kode program mengikuti modul praktikum, penyusunan tampilan di GUI Builder, serta pengamatan dan jawaban kelima eksperimen Praktikum 6 tapi di bantu ai untuk membuat kalimatnya.
 
 
