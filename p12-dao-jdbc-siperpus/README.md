@@ -1,28 +1,29 @@
-# P10 - Class Diagram dan MVC (SiPerpus)
+# P12 - Integrasi GUI dan Database dengan DAO (SiPerpus)
 
 ## Jawaban Eksperimen Praktikum 6
 
+**1. Menambahkan satu buku, menutup aplikasi, lalu menjalankan lagi**
+Buku yang saya tambahkan tetap ada setelah aplikasi dibuka kembali. Ini karena `BukuDaoJdbc` menyimpan data ke tabel `buku` di MySQL. Pada Pertemuan 10, data hanya disimpan di `List` dalam memori (`BukuDaoMemori`), sehingga hilang atau kembali ke data contoh setiap aplikasi ditutup.
 
-**1. Mengganti `BukuDaoMemori.denganContoh()` menjadi `new BukuDaoMemori()`**
-Saat aplikasi dibuka, tabelnya kosong dan status di bawah tertulis "Menampilkan 0 buku". Ini karena `denganContoh()` yang mengisi lima buku contoh, sedangkan `new BukuDaoMemori()` membuat DAO yang kosong. Kelas yang diubah hanya `AplikasiBuku`, satu baris saja. `BukuController` dan `PanelBuku` tidak perlu diubah karena mereka hanya mengenal interface `BukuDao`.
+**2. Menghapus buku PBO-001**
+Penghapusan ditolak karena PBO-001 sudah memiliki riwayat di tabel peminjaman, dan foreign key di MySQL melarang baris yang masih dipakai untuk dihapus. MySQL melempar `SQLIntegrityConstraintViolationException`. Exception itu ditangkap di `BukuDaoJdbc.hapus()` lalu dibungkus menjadi `DataAksesException` dengan pesan "Buku tidak dapat dihapus karena sudah memiliki riwayat peminjaman." Pesan tersebut sampai ke pengguna melalui method `jalankan()` di `BukuController`, yang memanggil `view.tampilkanKesalahan()`. Jadi pesan berasal dari DAO, bukan dari view.
 
-**2. Menambahkan buku berkode PBO-001**
-Muncul pesan "Kode PBO-001 sudah dipakai buku lain." Setelah saya klik OK, dialog muncul lagi dan isian yang tadi saya ketik masih ada, jadi saya tidak perlu mengetik ulang. Ini terjadi karena `BukuController` memakai perulangan yang membuka dialog lagi dengan isian sebelumnya selama kodenya masih ganda.
+**3. Menghentikan MySQL di Laragon, lalu klik Cari**
+Muncul dialog kesalahan "Data buku gagal dibaca." disertai detail penyebab "Communications link failure". Aplikasi tidak berhenti karena `SQLException` dibungkus menjadi `DataAksesException` di method `query()`, lalu ditangkap oleh `jalankan()` di controller dan ditampilkan sebagai pesan. Setelah MySQL dijalankan kembali, tombol Cari berfungsi normal.
 
-**3. Memindahkan `dao.hapus` ke dalam `PanelBuku`**
-`PanelBuku` jadi harus mengimpor `BukuDao`, dan harus punya referensi ke objek DAO. Ini melanggar pola MVC karena view tidak boleh memanggil DAO secara langsung. Tugas view hanya menampilkan data, sedangkan urusan menghapus data seharusnya dikerjakan controller. Kalau view ikut memanggil DAO, tampilan jadi terikat ke cara data disimpan dan sulit dipakai ulang.
+**4. Menjalankan UPDATE di HeidiSQL, lalu klik Cari**
+Tabel langsung berubah karena aplikasi tidak menyimpan salinan data. Setiap klik Cari memanggil `muatData()`, lalu DAO menjalankan `SELECT` baru ke database. Jadi data yang tampil selalu data terbaru di MySQL, termasuk perubahan yang dilakukan dari luar aplikasi.
 
-**4. Menambahkan `List<Buku> stokHabis();` di `BukuDao`**
-Kelas yang langsung gagal dikompilasi adalah `BukuDaoMemori`. Alasannya, `BukuDaoMemori` mengimplementasikan `BukuDao`, jadi wajib menulis semua method yang ada di interface. Method `stokHabis()` belum ditulis di sana, sehingga muncul error. `BukuController`, `PanelBuku`, dan `AplikasiBuku` tidak error karena mereka hanya memakai interface, bukan mengimplementasikannya.
+**5. Mengganti kembali menjadi `BukuDaoMemori.denganContoh()` saat MySQL mati**
+Aplikasi tetap berjalan normal karena `BukuDaoMemori` tidak memakai database sama sekali. Datanya ada di `List` dalam memori. Ini menunjukkan bahwa view dan controller tidak bergantung pada implementasi DAO, hanya pada interface `BukuDao`.
 
-**5. Menambahkan tombol Cetak di `tombolPanel` tanpa event**
-Kelas yang perlu diubah adalah `BukuController`, yaitu untuk memasang listener ke tombol Cetak. `PanelBuku` hanya perlu ditambah getter `getCetakButton()` seperti tombol lainnya. Bukan `PanelBuku` yang menangani aksinya karena panel hanya bertugas menyusun tampilan. Aksi yang memakai data adalah tugas controller, sama seperti tombol Tambah, Ubah, dan Hapus.
+## Deklarasi Penggunaan AI
 
-**Keperluan penggunaan:**
-- Membantu membaca dan memahami langkah-langkah di Modul P10, terutama Praktikum (membuat JendelaBuku dan AplikasiBuku).
-- Membantu menemukan penyebab error kompilasi pada DialogBuku dan JendelaBuku, seperti method `main` bawaan NetBeans yang bersarang dan komentar yang tidak tertutup.
-- Memandu penggunaan fitur NetBeans, seperti memindahkan BukuDaoMemori ke paket `dao.memori`, mengganti nama variabel dan kelas.
+**Alat yang dipakai:** Claude AI
 
-**Yang dikerjakan sendiri sedikit bantuan ai:** kode program mengikuti modul praktikum, penyusunan tampilan di GUI Builder, menjalankan aplikasi, serta pengamatan dan jawaban kelima eksperimen Praktikum 6 tapi di bantu ai untuk membuat kalimatnya
+**Keperluan:**
+- Membantu memahami langkah-langkah Modul P12, terutama alur DAO, `Database`, dan `DataAksesException`.
+- Membantu menyusun kalimat jawaban eksperimen Praktikum 6.
+- Membantu menelusuri masalah Git, yaitu README yang ter-commit berisi teks P10 dan `config.properties` yang ikut ter-commit.
 
-
+**Dikerjakan sendiri:** menyalin proyek dari P10, menulis kode program mengikuti modul, menjalankan aplikasi dan MySQL di Laragon, serta mengamati hasil kelima eksperimen.
