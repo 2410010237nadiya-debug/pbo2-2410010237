@@ -35,11 +35,8 @@ Setelah setiap eksperimen, kodenya saya kembalikan seperti semula.
 
 ## Deklarasi Penggunaan AI
 
-Alat yang dipakai: Claude (Anthropic).
-
-Keperluan:
-- menyusun kode proyek dari modul, termasuk membuat ulang `Buku`, `BukuDao`, dan `BukuDaoMemori`;
-- membuat method `perpanjang`;
-- memandu perbaikan struktur folder test di NetBeans;
-- menjalankan eksperimen Praktikum 6 dan menyusun catatannya;
-- menyusun README ini.
+Saya memakai AI yaitu Claude (Anthropic) untuk:
+- menyusun kode proyek dari modul, termasuk membuat ulang Buku, BukuDao, dan BukuDaoMemori;
+- membantu memperbaiki struktur folder test di NetBeans;
+- membantu menyusun catatan eksperimen dan README;
+Eksperimen Praktikum 6 juga saya coba sendiri di NetBeans dan hasilnya sesuai dengan catatan.
