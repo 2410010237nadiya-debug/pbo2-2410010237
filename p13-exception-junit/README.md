@@ -1,6 +1,7 @@
 # p13-exception-junit
 
 Pertemuan 13: Exception Handling dan Unit Test
+Nama : Nadiya Ramadani
 NPM: 2410010237
 
 Berisi aturan peminjaman, custom exception, unit test JUnit 5, dan method `perpanjang`.
