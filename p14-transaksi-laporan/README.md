@@ -38,14 +38,16 @@ Hasil dapat berbeda pada hari lain karena status Terlambat tidak disimpan di dat
 
 **2. Ekspor CSV dan rumus SUM di Excel**
 
-Kolom Denda dapat dijumlahkan dengan `SUM`. Hasil `SUM` pada [rentang yang diekspor] adalah [isi angka, misalnya 6000]. Alasannya:
+Ya, kolom Denda dapat dijumlahkan dengan SUM. Rumus `=SUM(I2:I9)` menghasilkan 6000,
+sama dengan total denda di aplikasi (Rp6.000). Alasannya:
 
-- `EksporCsv` menulis nilai denda sebagai angka mentah (`3000`), bukan teks `Rp3.000`, karena TableModel menyimpan denda bertipe `Long`. Format rupiah hanya dibuat saat tampil oleh `RupiahRenderer`.
+- `EksporCsv` menulis denda sebagai angka mentah (`3000`), bukan teks `Rp3.000`,
+  karena TableModel menyimpan denda bertipe `Long`. Format rupiah hanya dibuat saat
+  tampil oleh `RupiahRenderer`.
 - Pemisah titik koma (`;`) membuat kolom terpisah dengan benar di Excel berlokal Indonesia.
 - Penanda BOM UTF-8 membuat huruf terbaca benar.
 
-![CSV di Excel](screenshots/csv-excel.png)
-
+![CSV di Excel](csv-excel.png)
 **3. Cetak dengan Microsoft Print to PDF**
 
 - Judul pada PDF: "[salin judul yang tampil, misalnya SiPerpus, Daftar Peminjaman 01/09/2026 sampai 30/09/2026]"
