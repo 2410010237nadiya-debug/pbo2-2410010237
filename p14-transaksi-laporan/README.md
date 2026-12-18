@@ -1,7 +1,9 @@
 # p14-transaksi-laporan
 
 **Mata Kuliah:** Pemrograman Berbasis Objek 2 (TIF1508), Pertemuan 14
+
 **Nama:** Nadiya Ramadani
+
 **NPM:** 24100010237
 
 Proyek SiPerpus dengan fitur transaksi peminjaman dan pengembalian, halaman laporan (daftar peminjaman dengan penyaring dan rekap per buku), ekspor CSV, dan cetak.
