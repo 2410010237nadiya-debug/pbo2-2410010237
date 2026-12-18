@@ -59,10 +59,15 @@ sama dengan total denda di aplikasi (Rp6.000). Alasannya:
 
 **3. Cetak dengan Microsoft Print to PDF**
 
-- Judul pada PDF: "[salin judul yang tampil, misalnya SiPerpus, Daftar Peminjaman 01/09/2026 sampai 30/09/2026]"
-- Nomor halaman: "[salin format nomor halaman yang tampil]"
+- Judul pada PDF: "SiPerpus, Daftar Peminjaman 01/09/2026 sampai 30/09". Judulnya
+  terpotong di tepi kanan halaman sehingga "/2026" tidak tampil, karena teks judul
+  lebih panjang daripada lebar halaman.
+- Nomor halaman: "Halaman 1", tampil di tengah bagian bawah halaman.
 
-Judul dibentuk di `LaporanController.cetak()` lalu diteruskan ke `JTable.print` sebagai header, sedangkan nomor halaman ditambahkan otomatis oleh `JTable.print` di footer.
+Judul dibentuk di `LaporanController.cetak()` lalu diteruskan ke `JTable.print` sebagai
+header, sedangkan nomor halaman ditambahkan otomatis oleh `JTable.print` di footer.
+
+![Hasil cetak PDF](hasil-cetak.png)
 
 ---
 
