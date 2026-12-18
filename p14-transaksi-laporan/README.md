@@ -12,17 +12,25 @@ Proyek SiPerpus dengan fitur transaksi peminjaman dan pengembalian, halaman lapo
 
 ## Jawaban Eksperimen Praktikum 6
 
+
 **1. Mengganti `IS NULL` menjadi `= NULL` di `LaporanDaoJdbc.peminjamanAktif`**
 
-Tabel "Buku yang belum dikembalikan" di halaman Peminjaman menjadi kosong. Di SQL, perbandingan apa pun dengan NULL memakai `=` tidak pernah bernilai benar, sehingga tidak ada baris yang lolos. Pemeriksaan NULL harus memakai `IS NULL` atau `IS NOT NULL`. Kode sudah dikembalikan ke `IS NULL`.
+Tabel "Buku yang belum dikembalikan" di halaman Peminjaman menjadi kosong. Di SQL,
+perbandingan dengan NULL memakai `=` tidak pernah bernilai benar, sehingga tidak ada baris yang lolos. Pemeriksaan NULL harus memakai `IS NULL` atau `IS NOT NULL`.
+Kode sudah dikembalikan ke `IS NULL`.
 
 **2. Meminjam buku kepada anggota yang sama sampai empat kali**
 
-Pada percobaan keempat muncul pesan penolakan: "[salin pesan persis yang tampil di aplikasi]". Pesan ini dihasilkan oleh `PeminjamanService` yang melempar `AturanPeminjamanException` karena melewati batas pinjam aktif. `PeminjamanController` menangkap exception itu dan menampilkannya lewat `view.tampilkanPeringatan`. Aturan batas pinjam berada di service, bukan di view.
+Saat Siti Rahmah meminjam buku BD-001 (Sistem Basis Data) berulang kali, pada percobaan keempat muncul dialog Peringatan dengan pesan: "Stok buku "Sistem Basis Data" sedang habis." Penyebabnya, stok BD-001 sudah 0 setelah dipinjam tiga kali sebelumnya.
+Pesan ini dihasilkan oleh kelas `PeminjamanService`, yang memeriksa aturan peminjamanlalu melempar `AturanPeminjamanException`. `PeminjamanController` menangkap exceptionitu dan menampilkannya lewat `view.tampilkanPeringatan`. Aturan bisnis berada di
+service, bukan di view atau controller.
 
 **3. Mengembalikan buku setelah jatuh tempo, lalu membuka tab Buku**
 
-Stok langsung berubah tanpa menekan tombol apa pun karena `JendelaUtama` mendengarkan event `stateChanged` pada `halamanTab`. Setiap tab dibuka, `aksiSaatDibuka` memanggil `BukuController.segarkan()` yang memuat ulang data dari database. Stok sendiri sudah diperbarui oleh `PeminjamanService.kembalikan` saat pengembalian dicatat. Tab Buku hanya menampilkan data terbaru.
+Peminjaman id 8 (Budi Santoso, BD-001, jatuh tempo 02/10/2026) saya kembalikan dengan tanggal kembali 18/12/2026. Muncul pesan: "Sistem Basis Data" dikembalikan, denda Rp77.000 (77 hari terlambat × Rp1.000 per hari). Setelah membuka tab Buku, stok BD-001 berubah dari 0 menjadi 1 tanpa menekan tombol apa pun.
+
+Penyebabnya, stok sudah diperbarui oleh `PeminjamanService.kembalikan` saat pengembalian dicatat (denda dihitung dan stok bertambah dalam proses yang sama). Tab Buku hanya menampilkan data terbaru: `JendelaUtama` mendengarkan event `stateChanged` pada`halamanTab`, sehingga setiap tab dibuka, `aksiSaatDibuka` memanggil`BukuController.segarkan()` yang memuat ulang data dari database.
+
 
 ---
 
@@ -48,6 +56,7 @@ sama dengan total denda di aplikasi (Rp6.000). Alasannya:
 - Penanda BOM UTF-8 membuat huruf terbaca benar.
 
 ![CSV di Excel](csv-excel.png)
+
 **3. Cetak dengan Microsoft Print to PDF**
 
 - Judul pada PDF: "[salin judul yang tampil, misalnya SiPerpus, Daftar Peminjaman 01/09/2026 sampai 30/09/2026]"
@@ -70,7 +79,13 @@ Semua test lulus (39 test).
 Saya menggunakan Claude (Anthropic) untuk:
 
 - menjelaskan isi modul dan ringkasan langkah pengerjaan tugas,
-- menelusuri error koneksi MySQL ("Communications link failure") dan cara mereset database dengan phpMyAdmin,
+- menelusuri error koneksi MySQL ("Communications link failure") dan cara mereset
+  database dengan phpMyAdmin,
+- membantu menyelesaikan masalah Git dan GitHub (push ditolak, rebase, memilih file
+  yang diunggah),
+- menjelaskan cara mengerjakan eksperimen (ekspor CSV dan SUM di Excel, cetak ke PDF),
 - menyusun draf jawaban eksperimen dan kerangka README ini.
 
-Seluruh kode saya jalankan sendiri, dan jawaban eksperimen saya cocokkan dengan hasil yang tampil di aplikasi saya.
+Kode proyek berasal dari modul dan folder kode Pertemuan 14. Saya menjalankan aplikasi
+dan test sendiri, serta mencocokkan jawaban eksperimen dengan hasil yang tampil di
+aplikasi saya.
