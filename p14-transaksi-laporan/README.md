@@ -57,7 +57,7 @@ Judul dibentuk di `LaporanController.cetak()` lalu diteruskan ke `JTable.print` 
 
 Semua test lulus (39 test).
 
-![Test Results](screenshots/test-results.png)
+![Test Results](test-results.png)
 
 ---
 
