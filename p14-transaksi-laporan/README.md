@@ -1,8 +1,8 @@
 # p14-transaksi-laporan
 
 **Mata Kuliah:** Pemrograman Berbasis Objek 2 (TIF1508), Pertemuan 14
-**Nama:** [isi nama]
-**NPM:** [isi NPM]
+**Nama:**Nadiya Ramadani
+**NPM:**24100010237
 
 Proyek SiPerpus dengan fitur transaksi peminjaman dan pengembalian, halaman laporan (daftar peminjaman dengan penyaring dan rekap per buku), ekspor CSV, dan cetak.
 
@@ -57,7 +57,7 @@ Judul dibentuk di `LaporanController.cetak()` lalu diteruskan ke `JTable.print` 
 
 Semua test lulus (39 test).
 
-![Test Results](test-results.png)
+![Test Results](TestResults.png)
 
 ---
 
