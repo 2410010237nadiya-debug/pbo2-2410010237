@@ -32,7 +32,7 @@ Stok langsung berubah tanpa menekan tombol apa pun karena `JendelaUtama` mendeng
 
 Pada 18/12/2026, hasilnya 4 transaksi (id 3, 4, 6, 8) dengan total denda Rp0.
 
-![Laporan status Terlambat](screenshots/laporan-terlambat.png)
+![Laporan status Terlambat](laporan-terlambat.png)
 
 Hasil dapat berbeda pada hari lain karena status Terlambat tidak disimpan di database. Status dihitung setiap laporan dibuka dengan kondisi `tanggal_kembali IS NULL AND jatuh_tempo < ?`, dengan parameter `LocalDate.now()` (hari ini). Contohnya pada 10/09/2026 belum ada yang terlambat, dan pada 20/09/2026 baru id 3 dan 4 yang terlambat. Makin lama waktu berlalu, makin banyak peminjaman yang belum kembali berstatus Terlambat. Denda Rp0 karena denda baru dihitung dan disimpan saat buku dikembalikan.
 
